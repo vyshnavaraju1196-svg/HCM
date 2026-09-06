@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Crew HCM"
+description = "A single-organization HCM workspace for hiring, understanding team capacity, and assigning work with explainable AI agents."
+version = "1.0.0"
+id = "artifacts/crew-hcm"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21610
+
+[services.development]
+run = "pnpm --filter @workspace/crew-hcm run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/crew-hcm", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/crew-hcm/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21610"
+BASE_PATH = "/"
