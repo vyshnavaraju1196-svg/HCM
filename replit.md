@@ -1,6 +1,6 @@
-# [Project name]
+# Crew HCM
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Crew HCM is a single-organization people operations workspace for hiring, team capacity, and explainable work assignment.
 
 ## Run & Operate
 
@@ -22,23 +22,34 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/crew-hcm/src/App.tsx` — routed workspace UI for command center, hiring, people, work queue, and settings.
+- `artifacts/crew-hcm/src/index.css` — Crew HCM visual tokens and responsive styling.
+- `artifacts/api-server/src/routes/hcm.ts` — HCM API routes, seed data, Hiring Agent scoring, and Workforce Agent assignment.
+- `lib/api-spec/openapi.yaml` — source of truth for the HCM API contract.
+- `lib/db/src/schema/hcm.ts` — PostgreSQL schema for roles, candidates, employees, tasks, and activity.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The web app is a single internal organization workspace in the first release; authentication and multi-tenant boundaries are intentionally deferred.
+- Candidate scoring and workload assignment are human-reviewable agent actions: the API persists the result and the UI explains why a recommendation was made.
+- OpenRouter is called server-side with `OPENROUTER_API_KEY`; it is never exposed to the browser.
+- A deterministic skills/capacity guardrail keeps the core flows usable when the AI provider is unavailable, and labels the fallback in the returned explanation.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Command center with org health, department utilization, hiring momentum, unassigned work, and recent activity.
+- Hiring room with open roles, candidate review, CSV import, resume/profile text upload, and AI scoring explanations.
+- People & capacity directory with utilization, availability, skills, and CSV import.
+- Work queue with manual assignment and Workforce Agent auto-assignment based on skills and current utilization.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- The first version is for one organization and uses manual entry plus CSV import.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- API changes require `pnpm --filter @workspace/api-spec run codegen` before using the generated hooks.
+- App workflows provide `PORT` and `BASE_PATH`; use managed workflow restarts instead of running artifact dev commands manually.
 
 ## Pointers
 
