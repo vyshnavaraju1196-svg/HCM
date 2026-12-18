@@ -1,1 +1,0 @@
-- [HCM runtime quirks](hcm-runtime-quirks.md) — use explicit Drizzle count aggregates; the workspace runtime does not expose `$count`.
